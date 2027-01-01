@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roth Conversion Tax Planner — demo</title>
+<style>
+  body{font-family:system-ui,sans-serif;margin:0;background:#111;color:#f5f0e8}
+  main{max-width:880px;margin:0 auto;padding:24px}
+  h1{font-size:2rem} .card{background:#1d1d1d;border:1px solid #444;border-radius:12px;padding:16px;margin:16px 0}
+  label{display:block;margin:10px 0 4px} input{width:100%;padding:10px;border-radius:8px;border:1px solid #666;background:#000;color:#fff}
+  button{background:#d92323;color:#fff;border:0;padding:12px 20px;border-radius:8px;font-size:1rem;cursor:pointer;margin-top:14px}
+  button:focus,input:focus{outline:3px solid #ffb3b3;outline-offset:2px}
+  table{width:100%;border-collapse:collapse} td,th{padding:8px;border-bottom:1px solid #444;text-align:left}
+  .warn{color:#ffd27d} .small{color:#ccc;font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+  <h1>Roth Conversion Tax Planner</h1>
+  <p>Demo page with sample data only — illustrative rates, not tax or financial advice.
+     By Venkata Lakshmi Kothapalli (United States) · vlakshmik1106@gmail.com</p>
+  <form id="form" class="card">
+    <label for="trad">Traditional balance ($)</label><input id="trad" type="number" value="400000">
+    <label for="conv">Conversion amount ($)</label><input id="conv" type="number" value="80000">
+    <label for="income">Other taxable income ($)</label><input id="income" type="number" value="90000">
+    <label for="ceiling">Sample bracket ceiling ($)</label><input id="ceiling" type="number" value="190000">
+    <label for="future">Future tax rate (%)</label><input id="future" type="number" value="32">
+    <button type="submit">Analyze conversion</button>
+  </form>
+  <section class="card" aria-live="polite" id="results"><p>Press Analyze to run the sample model.</p></section>
+  <p class="small">Try a conversion of 150000: part converts above the sample bracket ceiling
+     and the effective tax rate climbs.</p>
+</main>
+<script>
+const money = n => "$" + Math.round(n).toLocaleString("en-US");
+document.getElementById("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const body = {
+    traditionalBalance: +document.getElementById("trad").value,
+    conversionAmount: +document.getElementById("conv").value,
+    otherTaxableIncome: +document.getElementById("income").value,
+    bracketCeiling: +document.getElementById("ceiling").value,
+    futureRatePct: +document.getElementById("future").value
+  };
+  const res = await fetch("/api/analyze", { method: "POST",
+    headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const { analysis: a } = await res.json();
+  const rows = a.paths.map(p =>
+    `<tr><td>${p.path}</td><td>${money(p.rothAtHorizon)}</td><td>${money(p.totalAfterTax)}</td></tr>`).join("");
+  document.getElementById("results").innerHTML =
+    `<h2>Results</h2>
+     <p>Bracket room ${money(a.tax.bracketRoom)} · recommended fill ${money(a.recommendedFillAmount)} ·
+        conversion tax ${money(a.tax.totalTax)} (${a.tax.effectiveRatePct}% effective)</p>
+     <table><tr><th>Path</th><th>Roth at horizon</th><th>Total after-tax</th></tr>${rows}</table>
+     <p>Best path: <strong>${a.bestPath}</strong> · advantage ${money(a.convertOutsideAdvantage)} ·
+        break-even ${a.breakEvenYears === null ? "never in 50 years" : a.breakEvenYears + " years"}</p>
+     <p>Sample first RMD: ${money(a.rmd.firstRmdNoConvert)} without converting,
+        ${money(a.rmd.firstRmdAfterConversion)} after.</p>
+     ${a.warnings.map(w => `<p class="warn">${w}</p>`).join("")}`;
+});
+</script>
+</body>
+</html>
