@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="220" viewBox="0 0 920 220" role="img" aria-label="Architecture: demo page and React source call the Node REST API, which uses the conversion engine">
+  <rect width="920" height="220" fill="#111111"/>
+  <g font-family="sans-serif" font-size="15" fill="#f5f0e8" text-anchor="middle">
+    <rect x="20" y="30" width="180" height="60" rx="10" fill="#1d1d1d" stroke="#d92323"/>
+    <text x="110" y="56">Demo page</text><text x="110" y="76" font-size="12">public/index.html</text>
+    <rect x="20" y="130" width="180" height="60" rx="10" fill="#1d1d1d" stroke="#888888"/>
+    <text x="110" y="156">React + TypeScript</text><text x="110" y="176" font-size="12">src/ (source only)</text>
+    <rect x="300" y="80" width="200" height="60" rx="10" fill="#1d1d1d" stroke="#d92323"/>
+    <text x="400" y="106">Node.js REST API</text><text x="400" y="126" font-size="12">server/server.js :3044</text>
+    <rect x="600" y="80" width="280" height="60" rx="10" fill="#1d1d1d" stroke="#d92323"/>
+    <text x="740" y="106">Conversion engine</text><text x="740" y="126" font-size="12">lib/rothConversion.js</text>
+    <text x="740" y="175" font-size="12">bracket fill · tax split · 3 paths · break-even · RMD</text>
+  </g>
+  <g stroke="#f5f0e8" stroke-width="2" marker-end="url(#a)">
+    <line x1="200" y1="60" x2="296" y2="95"/>
+    <line x1="200" y1="160" x2="296" y2="125"/>
+    <line x1="500" y1="110" x2="596" y2="110"/>
+  </g>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+    <path d="M0,0 L7,3 L0,6 Z" fill="#f5f0e8"/></marker></defs>
+</svg>
